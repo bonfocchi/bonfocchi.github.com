@@ -699,3 +699,9 @@ html[lang="en"] #what h2 { font-size: clamp(2.2rem, min(5.4vw, calc((100vw - 2 *
   }
   .cards .card-answer { align-self: start; }
 }
+
+/* What I bring: keep each card's hover glow on its own compositing layer permanently.
+   Otherwise Chrome only layers it while the glow fades in/out, re-rasterising the card text
+   above it on a pixel-snapped layer — nudging the text by a sub-pixel at the start and end
+   of every hover (a visible "shake", most noticeable on card 01). */
+.card::before { will-change: opacity; }
